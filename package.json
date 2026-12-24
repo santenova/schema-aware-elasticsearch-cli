@@ -1,0 +1,42 @@
+{
+  "name": "schema-aware-elasticsearch-cli",
+  "version": "0.1.0",
+  "description": "Schema-aware CLI for querying, filtering, scrolling, and summarizing Elasticsearch indices",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "es-search": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "elasticsearch",
+    "cli",
+    "search",
+    "schema-aware",
+    "lucene"
+  ],
+  "dependencies": {
+    "@elastic/elasticsearch": "^8.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
+
+
+
+
