@@ -20,7 +20,7 @@ A schema-aware command-line interface for querying, filtering, scrolling, and su
 ## Usage
 
 ```bash
-npx tsx search.ts [options]
+npx tsx build/index.js [options]
 ```
 
 ### Target & Connection Options
@@ -70,62 +70,62 @@ npx tsx search.ts [options]
 
 List all discovered fields and mapping types in an index:
 ```bash
-npx tsx search.ts -i mywords --list-fields
+npx tsx build/index.js -i mywords --list-fields
 ```
 
 Preview the generated Elasticsearch DSL query without executing it:
 ```bash
-npx tsx search.ts -i mywords -q "ocean OR cleanup" -F role=assistant --dry-run
+npx tsx build/index.js -i mywords -q "ocean OR cleanup" -F role=assistant --dry-run
 ```
 
 ### 2. Full-Text Search & Dynamic Filters
 
 Search across all mapped text fields using AND/OR/phrase Lucene syntax:
 ```bash
-npx tsx search.ts -i mywords -q '"ocean cleanup" AND (geo OR vector)'
+npx tsx build/index.js -i mywords -q '"ocean cleanup" AND (geo OR vector)'
 ```
 
 Combine exact, multi-value (`IN`), and numeric range filters:
 ```bash
-npx tsx search.ts -i mywords -q "ocean" -F role=assistant,user -F min:messageCount=4
+npx tsx build/index.js -i mywords -q "ocean" -F role=assistant,user -F min:messageCount=4
 ```
 
 Search across all non-system indices with debug output printed to `stderr`:
 ```bash
-npx tsx search.ts --all-indices -q "ocean OR cleanup" -F role=assistant --debug
+npx tsx build/index.js --all-indices -q "ocean OR cleanup" -F role=assistant --debug
 ```
 
 Include dense/sparse vector arrays in the returned documents:
 ```bash
-npx tsx search.ts -i mywords -q "ocean" --no-exclude-embed
+npx tsx build/index.js -i mywords -q "ocean" --no-exclude-embed
 ```
 
 ### 3. Aggregations Overview
 
 Display top keyword buckets and a yearly date histogram summary:
 ```bash
-npx tsx search.ts -i mywords --overview
+npx tsx build/index.js -i mywords --overview
 ```
 
 Run a filtered overview matching a specific query:
 ```bash
-npx tsx search.ts -i ufo_cases -q "triangle" -F country=USA --overview
+npx tsx build/index.js -i ufo_cases -q "triangle" -F country=USA --overview
 ```
 
 ### 4. Pagination & Full Scroll Export
 
 Automatically fetch every matching document across all pages:
 ```bash
-npx tsx search.ts -i mywords -q "ocean" -n 200 --all
+npx tsx build/index.js -i mywords -q "ocean" -n 200 --all
 ```
 
 Start a manual scroll session (with a 1-minute keep-alive) to obtain a `scroll_id`:
 ```bash
-npx tsx search.ts -i mywords -q "ocean" -n 50 --scroll 1m
+npx tsx build/index.js -i mywords -q "ocean" -n 50 --scroll 1m
 ```
 
 Fetch the next batch using a returned `scroll_id`:
 ```bash
-npx tsx search.ts --scroll "FGluY2x1ZGVfY29udGV4dF91dWlkDXF1ZXJ5QW5kRmV0Y2gBF..."
+npx tsx build/index.js --scroll "FGluY2x1ZGVfY29udGV4dF91dWlkDXF1ZXJ5QW5kRmV0Y2gBF..."
 ```
 
