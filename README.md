@@ -70,24 +70,24 @@ npx tsx build/index.js [options]
 
 List all discovered fields and mapping types in an index:
 ```bash
-npx tsx build/index.js -i mywords --list-fields
+npx tsx build/index.js -i _all --list-fields
 ```
 
 Preview the generated Elasticsearch DSL query without executing it:
 ```bash
-npx tsx build/index.js -i mywords -q "ocean OR cleanup" -F role=assistant --dry-run
+npx tsx build/index.js -i _all -q "ocean OR cleanup" -F role=assistant --dry-run
 ```
 
 ### 2. Full-Text Search & Dynamic Filters
 
 Search across all mapped text fields using AND/OR/phrase Lucene syntax:
 ```bash
-npx tsx build/index.js -i mywords -q '"ocean cleanup" AND (geo OR vector)'
+npx tsx build/index.js -i _all -q '"ocean cleanup" AND (geo OR vector)'
 ```
 
 Combine exact, multi-value (`IN`), and numeric range filters:
 ```bash
-npx tsx build/index.js -i mywords -q "ocean" -F role=assistant,user -F min:messageCount=4
+npx tsx build/index.js -i _all -q "ocean" -F role=assistant,user -F min:messageCount=4
 ```
 
 Search across all non-system indices with debug output printed to `stderr`:
@@ -97,31 +97,31 @@ npx tsx build/index.js --all-indices -q "ocean OR cleanup" -F role=assistant --d
 
 Include dense/sparse vector arrays in the returned documents:
 ```bash
-npx tsx build/index.js -i mywords -q "ocean" --no-exclude-embed
+npx tsx build/index.js -i _all -q "ocean" --no-exclude-embed
 ```
 
 ### 3. Aggregations Overview
 
 Display top keyword buckets and a yearly date histogram summary:
 ```bash
-npx tsx build/index.js -i mywords --overview
+npx tsx build/index.js -i _all --overview
 ```
 
 Run a filtered overview matching a specific query:
 ```bash
-npx tsx build/index.js -i ufo_cases -q "triangle" -F country=USA --overview
+npx tsx build/index.js -i _all -q "triangle" -F country=USA --overview
 ```
 
 ### 4. Pagination & Full Scroll Export
 
 Automatically fetch every matching document across all pages:
 ```bash
-npx tsx build/index.js -i mywords -q "ocean" -n 200 --all
+npx tsx build/index.js -i _all -q "ocean" -n 200 --all
 ```
 
 Start a manual scroll session (with a 1-minute keep-alive) to obtain a `scroll_id`:
 ```bash
-npx tsx build/index.js -i mywords -q "ocean" -n 50 --scroll 1m
+npx tsx build/index.js -i _all -q "ocean" -n 50 --scroll 1m
 ```
 
 Fetch the next batch using a returned `scroll_id`:
