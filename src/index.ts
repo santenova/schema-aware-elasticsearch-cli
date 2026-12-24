@@ -1,17 +1,18 @@
+import fs from 'fs';
 
-  import { Client } from '@elastic/elasticsearch';
-  import { argv } from 'node:process';
-  import { parseArgs } from 'node:util';
-  import * as path from 'node:path';
+import { Client } from '@elastic/elasticsearch';
+import { argv } from 'node:process';
+import { parseArgs } from 'node:util';
+import * as path from 'node:path';
 
-  // ... existing QueryOptions, FieldInfo, schemaCache, getIndexSchema, buildElasticsearchQuery, parseCliFilters ...
-  const schemaCache = new Map<string, Map<string, FieldInfo>>();
-  const VECTOR_TYPES = new Set([
-    'dense_vector',
-    'sparse_vector',
-    'rank_feature',
-    'rank_features',
-  ]);
+// ... existing QueryOptions, FieldInfo, schemaCache, getIndexSchema, buildElasticsearchQuery, parseCliFilters ...
+const schemaCache = new Map<string, Map<string, FieldInfo>>();
+const VECTOR_TYPES = new Set([
+  'dense_vector',
+  'sparse_vector',
+  'rank_feature',
+  'rank_features',
+]);
 
 interface QueryOptions {
   index: string;
@@ -649,8 +650,22 @@ async function runSearchCli(): Promise<void> {
         }
       }
 
-      console.log(JSON.stringify(allHits, null, 2));
-      return;
+
+      const stream = fs.createWriteStream('allHits.json');
+      stream.write('[\n');
+
+      allHits.forEach((hit, index) => {
+        const comma = index < allHits.length - 1 ? ',\n' : '\n';
+        stream.write(JSON.stringify(hit) + comma);
+      });
+
+      stream.write(']');
+      stream.end();
+
+      // console.log(JSON.stringify(allHits, (key, value) =>  typeof value === "bigint" ? value.toString() : value , 2));
+
+
+      return 'allHits.json';
     }
 
     // 5. Standard single-page search (or manual single-step --scroll <duration>)
